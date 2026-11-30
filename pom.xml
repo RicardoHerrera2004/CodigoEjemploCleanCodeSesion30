@@ -22,39 +22,40 @@
                 <version>3.14.0</version>
             </plugin>
 
-            <!-- 1. Checkstyle: Convenciones de estilo, nombres, Javadoc y números mágicos -->
+            <!-- Plugin Nuevo 1: Spotless (Consistencia de formato, sangría e importaciones) -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.6.0</version>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>2.43.0</version>
                 <configuration>
-                    <configLocation>sun_checks.xml</configLocation>
-                    <consoleOutput>true</consoleOutput>
-                    <failsOnError>false</failsOnError>
+                    <java>
+                        <removeUnusedImports/>
+                        <trimTrailingWhitespace/>
+                        <endWithNewline/>
+                        <indent>
+                            <spaces>true</spaces>
+                            <spacesPerTab>4</spacesPerTab>
+                        </indent>
+                    </java>
                 </configuration>
             </plugin>
 
-            <!-- 2. PMD y CPD: Detección de code smells, complejidad y código duplicado -->
+            <!-- Plugin Nuevo 2: Modernizer (Detección de construcciones/APIs obsoletas en bytecode) -->
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.26.0</version>
+                <groupId>org.gaul</groupId>
+                <artifactId>modernizer-maven-plugin</artifactId>
+                <version>2.9.0</version>
                 <configuration>
-                    <printFailingErrors>true</printFailingErrors>
-                    <failOnViolation>false</failOnViolation>
+                    <javaVersion>21</javaVersion>
+                    <failOnViolations>false</failOnViolations>
                 </configuration>
             </plugin>
 
-            <!-- 3. SpotBugs: Análisis estático de bytecode para detectar posibles bugs -->
+            <!-- Plugin Nuevo 3: JDepend (Métricas estructurales de acoplamiento e inestabilidad) -->
             <plugin>
-                <groupId>com.github.spotbugs</groupId>
-                <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.6.6</version>
-                <configuration>
-                    <effort>Max</effort>
-                    <threshold>Low</threshold>
-                    <failOnError>false</failOnError>
-                </configuration>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>jdepend-maven-plugin</artifactId>
+                <version>2.1</version>
             </plugin>
         </plugins>
     </build>
